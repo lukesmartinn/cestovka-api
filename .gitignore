@@ -1,0 +1,10 @@
+# Tajemstvi a lokalni konfigurace
+.env
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

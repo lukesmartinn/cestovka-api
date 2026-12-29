@@ -1,0 +1,20 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: cestovka-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MARIADB_DATABASE: ${DB_NAME:-cestovka}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - cestovka-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cestovka-db-data:
